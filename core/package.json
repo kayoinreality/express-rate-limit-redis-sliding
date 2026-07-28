@@ -1,0 +1,8 @@
+{
+  "//": "Redirect so that legacy node10 module resolution, which ignores the exports map, can still find the ./core subpath.",
+  "name": "express-rate-limit-redis-sliding-core",
+  "private": true,
+  "main": "../dist/core/index.cjs",
+  "module": "../dist/core/index.js",
+  "types": "../dist/core/index.d.ts"
+}

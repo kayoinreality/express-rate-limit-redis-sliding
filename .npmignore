@@ -1,0 +1,17 @@
+src/
+test/
+examples/
+scripts/
+.github/
+.vitest-redis/
+coverage/
+node_modules/
+.git/
+.DS_Store
+*.log
+*.tgz
+eslint.config.js
+tsconfig.json
+tsup.config.ts
+vitest.config.ts
+package-lock.json

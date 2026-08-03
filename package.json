@@ -15,7 +15,7 @@
     "draft-8"
   ],
   "license": "MIT",
-  "author": "Kayo Santos",
+  "author": "Kayo <kayorodrigodzn@gmail.com> (https://myreality.tech)",
   "homepage": "https://github.com/kayoinreality/express-rate-limit-redis-sliding#readme",
   "repository": {
     "type": "git",

@@ -1,6 +1,6 @@
 {
   "name": "express-rate-limit-redis-sliding",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Exact sliding-window rate limiting for Express, backed by Redis sorted sets. Multiple limits per route evaluated atomically in one round trip. Zero runtime dependencies.",
   "keywords": [
     "express",

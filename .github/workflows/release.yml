@@ -14,7 +14,8 @@ jobs:
 
     permissions:
       contents: read
-      # Required for npm provenance.
+      # Lets npm mint a GitHub OIDC token, trade it for a short-lived registry
+      # credential (trusted publishing) and sign the provenance statement.
       id-token: write
 
     services:
@@ -35,12 +36,13 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
           registry-url: https://registry.npmjs.org
           cache: npm
 
-      - run: npm ci
-
+      # The tag only decides *when* we publish; package.json decides *what*
+      # version lands on the registry. Fail before the slow steps if they
+      # disagree, so a mistyped tag costs seconds rather than a whole run.
       - name: Refuse to publish a tag that does not match package.json
         run: |
           tag="${GITHUB_REF_NAME#v}"
@@ -50,6 +52,17 @@ jobs:
             exit 1
           fi
 
+      # Trusted publishing is only implemented from npm 11.5.1 onwards. Older
+      # npm silently ignores OIDC and falls back to the placeholder token that
+      # setup-node writes into .npmrc, which the registry rejects with a
+      # confusing 404. Node 24 already ships npm 11, but pin the floor anyway.
+      - name: Ensure npm can do trusted publishing
+        run: |
+          npm install -g npm@latest
+          npm --version
+
+      - run: npm ci
+
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run build
@@ -57,4 +70,7 @@ jobs:
       - run: npm run smoke
       - run: npm run check:exports
 
-      - run: npm publish --provenance --access public
+      # No NODE_AUTH_TOKEN and no NPM_TOKEN secret: npm authenticates over OIDC
+      # against the trusted publisher configured on npmjs.com, and generates
+      # provenance by itself. Access and provenance come from publishConfig.
+      - run: npm publish
